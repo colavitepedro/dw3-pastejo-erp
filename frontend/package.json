@@ -1,0 +1,9 @@
+{
+  "name": "dw3-pastejo-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Servidor de interface do ERP de pastejo rotacionado - DW3",
+  "main": "app.js",
+  "scripts": { "start": "node app.js", "start:dev": "node --watch app.js" },
+  "dependencies": { "dotenv": "^16.4.7", "express": "^4.21.2", "helmet": "^8.0.0" }
+}

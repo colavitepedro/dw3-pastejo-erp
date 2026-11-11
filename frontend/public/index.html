@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173c2d">
+  <title>Campo Vivo | Gestão de pastejo</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/config.js"></script>
+  <script defer src="/js/app.js"></script>
+</head>
+<body>
+  <main id="loginView" class="login-screen">
+    <section class="login-card">
+      <a class="brand brand-login" href="#" aria-label="Campo Vivo">
+        <span class="brand-mark" aria-hidden="true">CV</span>
+        <span><strong>Campo Vivo</strong><small>Gestão de pastejo rotacionado</small></span>
+      </a>
+      <p class="eyebrow">ERP AGRÍCOLA · DW3</p>
+      <h1>Bem-vindo de volta</h1>
+      <p class="muted">Entre para acompanhar pastos, piquetes e animais.</p>
+      <form id="loginForm" class="form-stack">
+        <label for="username">Usuário</label>
+        <input id="username" name="username" autocomplete="username" required maxlength="60" placeholder="Seu usuário">
+        <label for="password">Senha</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button class="button button-primary button-wide" type="submit">Entrar no sistema <span aria-hidden="true">→</span></button>
+      </form>
+      <p id="loginMessage" class="message" role="status" aria-live="polite"></p>
+      <p class="login-foot">Acesso protegido por autenticação JWT</p>
+    </section>
+    <aside class="login-art" aria-label="Ilustração de campos agrícolas">
+      <div class="art-copy"><span>CONTROLE RURAL, SEM COMPLICAÇÃO</span><h2>Um campo bem cuidado começa com informação.</h2><p>Organize a ocupação dos piquetes e acompanhe cada etapa do manejo.</p></div>
+      <div class="field-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <span class="art-caption">PASTEJO ROTACIONADO · VOTUPORANGA</span>
+    </aside>
+  </main>
+
+  <div id="appView" class="app-shell" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">CV</span><span><strong>Campo Vivo</strong><small>ERP AGRÍCOLA</small></span></a>
+      <div class="side-label">GESTÃO DO CAMPO</div>
+      <nav id="mainNav" class="main-nav" aria-label="Módulos"></nav>
+      <div class="sidebar-bottom"><div class="status-dot"></div><span>Dados protegidos</span><button id="logoutButton" class="logout-button">Sair</button></div>
+    </aside>
+    <main class="workspace">
+      <header class="topbar"><div><span class="breadcrumb">PASTEJO ROTACIONADO</span><span id="currentUser" class="top-user"></span></div><div class="top-date">IFSP · DW3</div></header>
+      <section class="page-content">
+        <div class="page-heading"><div><p class="eyebrow" id="pageEyebrow">VISÃO GERAL</p><h1 id="pageTitle">Painel do campo</h1><p id="pageDescription" class="muted">Resumo da operação e acesso rápido aos cadastros.</p></div><button id="newRecordButton" class="button button-primary" hidden>＋ Novo cadastro</button></div>
+        <section id="overview" class="overview">
+          <div class="welcome-panel"><div><span class="welcome-kicker">MANEJO COM MAIS CLAREZA</span><h2>O campo está pronto para o próximo ciclo.</h2><p>Cadastre os pastos, organize os piquetes e acompanhe onde cada animal está alocado.</p></div><span class="welcome-icon" aria-hidden="true">✳</span></div>
+          <div class="stat-grid" id="statGrid"></div>
+          <div class="section-heading"><div><p class="eyebrow">ATALHOS</p><h2>Seus módulos</h2></div><span class="muted">Selecione para abrir os registros</span></div>
+          <div id="moduleCards" class="module-grid"></div>
+        </section>
+        <section id="recordsSection" hidden>
+          <div id="recordsMessage" class="message" role="status" aria-live="polite"></div>
+          <div class="table-card"><div class="table-toolbar"><div><strong id="tableTitle">Registros</strong><span id="recordCount" class="count-pill">0</span></div><label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Buscar neste módulo" aria-label="Buscar registros"></label></div>
+            <div class="table-scroll"><table><thead id="tableHead"></thead><tbody id="tableBody"></tbody></table></div>
+            <div id="emptyState" class="empty-state" hidden><span class="empty-icon">⌁</span><strong>Nenhum registro encontrado</strong><p>Crie um novo cadastro para começar a organizar esta área.</p><button id="emptyNewButton" class="button button-secondary">＋ Criar primeiro registro</button></div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="recordDialog" class="record-dialog">
+    <form id="recordForm" method="dialog" novalidate>
+      <div class="dialog-heading"><div><p class="eyebrow" id="dialogEyebrow">CADASTRO</p><h2 id="dialogTitle">Novo registro</h2></div><button type="button" id="closeDialog" class="icon-button" aria-label="Fechar">×</button></div>
+      <div id="formFields" class="form-grid"></div>
+      <p id="formMessage" class="message" role="alert"></p>
+      <div class="dialog-actions"><button type="button" id="cancelDialog" class="button button-quiet">Cancelar</button><button id="saveRecordButton" class="button button-primary" type="submit">Salvar cadastro</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

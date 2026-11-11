@@ -1,0 +1,41 @@
+services:
+  database:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-pastejo_dw3}
+      POSTGRES_USER: ${POSTGRES_USER:-pastejo_app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD no arquivo .env}
+    volumes:
+      - pastejo_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-pastejo_app} -d ${POSTGRES_DB:-pastejo_dw3}"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    env_file: .env
+    environment:
+      DB_HOST: database
+    ports:
+      - "40000:40000"
+    depends_on:
+      database:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    env_file: .env
+    environment:
+      API_URL_PUBLIC: ${API_URL_PUBLIC:-http://localhost:40000}
+    ports:
+      - "40100:40100"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  pastejo_data:
