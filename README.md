@@ -18,8 +18,14 @@ Implementação do sistema de controle de pastejo rotacionado especificado em `D
 backend/
   app.js
   apps/login/controller/ctlLogin.js
-  apps/_crud/controllerFactory.js
-  apps/_crud/modelFactory.js
+  apps/pasto/controller/ctlPasto.js
+  apps/pasto/model/mdlPasto.js
+  apps/piquete/controller/ctlPiquete.js
+  apps/piquete/model/mdlPiquete.js
+  apps/animal/controller/ctlAnimal.js
+  apps/animal/model/mdlAnimal.js
+  apps/alocado/controller/ctlAlocado.js
+  apps/alocado/model/mdlAlocado.js
   database/databaseConfig.sql
   database/databaseconfig.js
   database/init.js
@@ -36,7 +42,7 @@ compose.yaml
 .env.example
 ```
 
-`controllerFactory.js` e `modelFactory.js` evitam copiar a mesma implementação CRUD quatro vezes; a configuração segura de cada tabela fica numa lista fechada de nomes de tabela, chaves e campos. Os dados nunca são acessados diretamente pelo navegador: a interface usa `fetch` contra a API e envia o JWT no cabeçalho `Authorization: Bearer`.
+Cada entidade repete o mesmo padrão de cinco operações. Essa repetição deixa o caminho de cada API visível e parecido com os módulos da apostila, sem uma factory genérica escondendo as operações. O front-end consome a API com `fetch` e envia o JWT no cabeçalho de autenticação.
 
 ## Configuração para execução futura
 
@@ -66,6 +72,12 @@ Todas as rotas abaixo, exceto `POST /Login` e `GET /health`, exigem JWT. IDs sã
 - As chaves estrangeiras preservam integridade referencial. Por isso, não é possível remover fisicamente um cadastro referenciado; a remoção do sistema é lógica.
 - A sessão JWT fica em `sessionStorage`, conforme alternativa de armazenamento indicada no enunciado. Em produção, recomenda-se migrar para cookie `HttpOnly`, configurar HTTPS e rever políticas CORS e gestão de segredos.
 - O .env local não deve ser versionado. O `.gitignore` o exclui.
+
+## Diferenças intencionais em relação aos exemplos da apostila
+
+- O front-end usa HTML, CSS e JavaScript simples servido pelo Express, em vez de templates Nunjucks. Continua sendo um servidor separado e acessa o back-end exclusivamente por API.
+- O token fica em `sessionStorage`; o material da disciplina demonstra `localStorage`, e o enunciado aceita armazenamento equivalente no navegador.
+- Para usar `npm ci` como no capítulo de Docker, ainda será necessário gerar e versionar `package-lock.json` para os pacotes do front-end e do back-end. Os locks não foram gerados porque não foram instaladas dependências nesta preparação.
 
 ## Referências de forma e conteúdo
 
