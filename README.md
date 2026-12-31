@@ -1,6 +1,6 @@
-# ERP Campo Vivo — Trabalho DW3
+# ERP Campo Vivo
 
-Implementação do sistema de controle de pastejo rotacionado especificado em `DW3_Trab03_atualizado.pdf`. A interface e a organização seguem o estilo do repositório Financeiro Cooperativa; a API usa módulos separados de rotas, controllers e models no padrão trabalhado na apostila de DW3.
+Sistema de controle de pastejo rotacionado, feito como trabalho da disciplina de Desenvolvimento Web 3 (DW3) do IFSP. A interface e a organização seguem o estilo do repositório Financeiro Cooperativa; a API usa módulos separados de rotas, controllers e models no padrão trabalhado na apostila de DW3.
 
 ## Escopo entregue
 
@@ -44,11 +44,18 @@ compose.yaml
 
 Cada entidade repete o mesmo padrão de cinco operações. Essa repetição deixa o caminho de cada API visível e parecido com os módulos da apostila, sem uma factory genérica escondendo as operações. O front-end consome a API com `fetch` e envia o JWT no cabeçalho de autenticação.
 
-## Configuração para execução futura
+## Como executar
 
-Nenhuma aplicação, container, banco, instalação de dependência ou teste foi executado nesta preparação. Para uma futura execução, copie `.env.example` para `.env` e troque todas as senhas e o `JWT_SECRET` por valores aleatórios próprios. Use o mesmo valor de senha do PostgreSQL em `POSTGRES_PASSWORD` e `DB_PASSWORD`; defina `JWT_SECRET` com no mínimo 32 caracteres e `ADMIN_PASSWORD` com no mínimo 10.
+Precisa de Docker com Compose. Copie `.env.example` para `.env` e troque as senhas e o `JWT_SECRET` por valores próprios. `POSTGRES_PASSWORD` e `DB_PASSWORD` devem ser iguais; `JWT_SECRET` precisa de no mínimo 32 caracteres e `ADMIN_PASSWORD`, de 10.
 
-A implantação prevista é via Docker Compose. O PostgreSQL cria e mantém o volume persistente; quando o backend inicia, aplica o esquema e cria o administrador informado no `.env` caso ainda não exista. O `ADMIN_PASSWORD` não é salvo em texto puro: o backend gera hash bcrypt. Após a primeira criação, alterar `ADMIN_PASSWORD` no `.env` não redefine a senha já existente no banco.
+```bash
+cp .env.example .env
+docker compose up --build
+```
+
+A interface abre em `http://localhost:40100` e a API responde em `http://localhost:40000/health`.
+
+O PostgreSQL cria e mantém o volume persistente; quando o backend inicia, aplica o esquema e cria o administrador informado no `.env` caso ainda não exista. O `ADMIN_PASSWORD` não é salvo em texto puro: o backend gera hash bcrypt. Após a primeira criação, alterar `ADMIN_PASSWORD` no `.env` não redefine a senha já existente no banco.
 
 Credenciais de exemplo do `.env.example` são apenas marcadores e não devem ser usadas como credenciais reais.
 
@@ -77,7 +84,6 @@ Todas as rotas abaixo, exceto `POST /Login` e `GET /health`, exigem JWT. IDs sã
 
 - O front-end usa HTML, CSS e JavaScript simples servido pelo Express, em vez de templates Nunjucks. Continua sendo um servidor separado e acessa o back-end exclusivamente por API.
 - O token fica em `sessionStorage`; o material da disciplina demonstra `localStorage`, e o enunciado aceita armazenamento equivalente no navegador.
-- Para usar `npm ci` como no capítulo de Docker, ainda será necessário gerar e versionar `package-lock.json` para os pacotes do front-end e do back-end. Os locks não foram gerados porque não foram instaladas dependências nesta preparação.
 
 ## Referências de forma e conteúdo
 
